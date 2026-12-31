@@ -12,6 +12,10 @@ android {
         versionCode 40
         versionName "1.19.0"
     }
+    buildTypes {
+        // Ký bằng khoá debug để APK cài được ngay.
+        release { signingConfig signingConfigs.debug }
+    }
     buildFeatures { aidl true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = '17' }

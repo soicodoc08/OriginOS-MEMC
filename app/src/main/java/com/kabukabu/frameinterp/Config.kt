@@ -9,6 +9,7 @@ import java.util.Locale
 fun tr(ja: String, en: String): String {
     val lang = Config.langOverride ?: Locale.getDefault().language
     if (lang == "ja") return ja
+    if (lang == "vi") return I18nVi.lookup(ja) ?: en
     val idx = when (lang) {
         "zh" -> 0; "id", "in" -> 1; "hi" -> 2; "pt" -> 3; "es" -> 4; "ru" -> 5
         else -> return en
@@ -32,12 +33,13 @@ fun tr(ja: String, en: String): String {
 
 /** One place that builds what FiService gets, so the app and the tile send the same thing. */
 object Config {
-    /** In-app language choice ("ja"/"en"/"zh"/"id"/"hi"/"pt"/"es"/"ru"),
+    /** In-app language choice ("vi"/"ja"/"en"/"zh"/"id"/"hi"/"pt"/"es"/"ru"),
      *  null = follow the system language. Loaded from prefs at startup. */
     @Volatile var langOverride: String? = null
     fun applyLang(c: Context) {
         val v = prefs(c).getString("appLang", "system") ?: "system"
-        langOverride = if (v == "system") null else v
+        // Bản Việt hoá: lựa chọn mặc định là tiếng Việt.
+        langOverride = if (v == "system") "vi" else v
     }
 
     /** Keep-alive shell commands (standard Android restrictions only;
